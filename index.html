@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic Workflow Studio</title>
+  <meta
+    name="description"
+    content="Generate and present agentic AI workflows with step-by-step visual execution using OpenRouter."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark"></span>
+        <span>Agentic Workflow Studio</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="#builder">Generator</a>
+        <a href="#visualizer">Visualizer</a>
+        <a href="#playground">Playground</a>
+        <a href="#md-comparison">With vs Without .md</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="ghost-button" type="button" aria-pressed="false">Switch to Night</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="overview" class="hero-section panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Workflow-first AI design</p>
+          <h1>Turn one business idea into a clear, step-by-step agentic system.</h1>
+          <p class="hero-lead">
+            Describe the automation you want. The page will generate an agent workflow, show each execution step
+            like a visual pipeline, and explain exactly what every agent receives, does, and outputs.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#builder">Build a workflow</a>
+            <button id="loadHeroDemo" class="ghost-button" type="button">Load demo workflow</button>
+          </div>
+          <div class="hero-metrics">
+            <article>
+              <span class="metric-value">1</span>
+              <span class="metric-label">Prompt to system design</span>
+            </article>
+            <article>
+              <span class="metric-value">2</span>
+              <span class="metric-label">Themes: light and night</span>
+            </article>
+            <article>
+              <span class="metric-value">N</span>
+              <span class="metric-label">Agent outputs explained clearly</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-architecture card">
+          <p class="section-label">Visual explanation stack</p>
+          <div class="architecture-stack" aria-label="Agentic system layers">
+            <article class="stack-block">
+              <span class="stack-index">01</span>
+              <strong>Business request</strong>
+              <p>User goal enters as plain language.</p>
+            </article>
+            <article class="stack-block">
+              <span class="stack-index">02</span>
+              <strong>Planner and orchestrator</strong>
+              <p>Break the work into agents, decisions, and handoffs.</p>
+            </article>
+            <article class="stack-block">
+              <span class="stack-index">03</span>
+              <strong>Specialist agents</strong>
+              <p>Each node produces one concrete output for the next step.</p>
+            </article>
+            <article class="stack-block">
+              <span class="stack-index">04</span>
+              <strong>Review and guardrails</strong>
+              <p>Quality checks, policy gates, and human approval where needed.</p>
+            </article>
+            <article class="stack-block">
+              <span class="stack-index">05</span>
+              <strong>Delivery outcome</strong>
+              <p>The final system action or approved response goes out.</p>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section id="builder" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 1</p>
+            <h2>Describe the workflow</h2>
+          </div>
+          <p class="section-note">
+            Enter the business process you want, add your OpenRouter key, and generate a presentation-ready workflow.
+          </p>
+        </div>
+
+        <div class="builder-grid">
+          <form id="workflowForm" class="card builder-form">
+            <label class="field field-wide">
+              <span>Business request</span>
+              <textarea
+                id="workflowPrompt"
+                rows="6"
+                placeholder="Example: The automatic system for mail reply that reads an email, checks customer data, drafts a reply, verifies policy, and sends the final response."
+              >The automatic system for mail reply that reads inbound support emails, checks customer history, drafts a reply, applies policy guardrails, and sends the final answer.</textarea>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>OpenRouter API key</span>
+                <input id="apiKeyInput" type="password" placeholder="sk-or-v1-..." autocomplete="off">
+              </label>
+              <label class="field">
+                <span>Model</span>
+                <input id="modelInput" type="text" value="openrouter/auto" autocomplete="off">
+              </label>
+            </div>
+
+            <div class="sample-row">
+              <button class="chip-button" type="button" data-sample="The automatic system for mail reply that reads inbound support emails, checks customer history, drafts a reply, applies policy guardrails, and sends the final answer.">Mail reply system</button>
+              <button class="chip-button" type="button" data-sample="The automatic business maintenance agency that monitors client operations, detects issues, creates action plans, coordinates specialists, and sends weekly executive updates.">Business maintenance agency</button>
+              <button class="chip-button" type="button" data-sample="An AI sales qualification workflow that receives inbound leads, researches the account, scores the opportunity, drafts outreach, and routes hot leads to a human closer.">Sales qualification workflow</button>
+            </div>
+
+            <div class="option-row">
+              <label class="inline-toggle">
+                <input id="rememberKeyToggle" type="checkbox" checked>
+                <span>Remember key in this browser</span>
+              </label>
+              <label class="inline-toggle">
+                <input id="autoPlayToggle" type="checkbox">
+                <span>Auto-play steps after generate</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button id="generateButton" class="primary-button" type="submit">Generate workflow</button>
+              <button id="loadDemoButton" class="ghost-button" type="button">Load demo</button>
+            </div>
+
+            <p id="formStatus" class="status-line" aria-live="polite">Ready. Generate a workflow or load the demo.</p>
+            <p class="field-note">
+              The key is never embedded in the page source. If you keep "Remember key" enabled, it is stored only in your browser.
+            </p>
+          </form>
+
+          <aside class="card guide-card">
+            <p class="section-label">What you get back</p>
+            <div class="guide-list">
+              <article>
+                <strong>Workflow canvas</strong>
+                <p>A complete n8n-style workflow board with node apps, execution paths, and handoff logic.</p>
+              </article>
+              <article>
+                <strong>Execution walkthrough</strong>
+                <p>Use next and previous to move between agents and explain the system live.</p>
+              </article>
+              <article>
+                <strong>Clear agent outputs</strong>
+                <p>Each step explains what goes in, what the agent does, what comes out, and why it passes forward.</p>
+              </article>
+              <article>
+                <strong>System framing</strong>
+                <p>Risk level, final outcome, guardrails, and orchestration layers for stakeholder presentations.</p>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="visualizer" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h2>Walk through the agent execution</h2>
+          </div>
+          <p class="section-note">
+            Use the keyboard or the controls to move from one node to the next and explain the system like a live workflow.
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <article class="card workflow-stage">
+            <div class="stage-header">
+              <div>
+                <p class="section-label">Workflow canvas</p>
+                <h3 id="workflowTitle">Automatic mail reply system</h3>
+                <p id="workflowSummary" class="card-lead">
+                  An orchestrated email support workflow that turns an inbound message into a policy-safe final reply.
+                </p>
+              </div>
+              <div class="stage-actions">
+                <button id="prevStepButton" class="ghost-button" type="button">Previous</button>
+                <button id="playButton" class="ghost-button" type="button" aria-pressed="false">Auto Play</button>
+                <button id="fullscreenButton" class="ghost-button" type="button" aria-expanded="false">Full Screen</button>
+                <button id="nextStepButton" class="primary-button" type="button">Next</button>
+              </div>
+            </div>
+
+            <div id="workflowMeta" class="meta-row" aria-live="polite"></div>
+
+            <div class="workflow-canvas" id="workflowCanvas" aria-live="polite"></div>
+
+            <p class="keyboard-hint">
+              Keyboard: <kbd>Left</kbd>/<kbd>Right</kbd> move step by step, <kbd>Space</kbd> toggles auto-play, <kbd>T</kbd> changes theme.
+            </p>
+          </article>
+
+          <aside class="card inspector">
+            <div class="inspector-header">
+              <p class="section-label">Current step</p>
+              <strong id="stepCounter">Step 1 / 5</strong>
+            </div>
+
+            <h3 id="stepTitle">Email intake</h3>
+            <p id="stepAgent" class="agent-name">Agent: Intake Agent</p>
+            <p id="stepNodeMeta" class="agent-meta">Node: Email Trigger · Watch inbound email</p>
+            <div id="stepStatus" class="step-pill">Trigger</div>
+
+            <div class="detail-group">
+              <span>What this agent does</span>
+              <p id="stepPurpose">Reads the new email and converts it into a structured request the system can reason about.</p>
+            </div>
+
+            <div class="detail-group">
+              <span>Input</span>
+              <p id="stepInput">Raw email body, subject line, sender data, and thread history.</p>
+            </div>
+
+            <div class="detail-group">
+              <span>Action</span>
+              <p id="stepAction">Normalize the message, identify the request, and package the context for the next agent.</p>
+            </div>
+
+            <div class="detail-group">
+              <span>Output</span>
+              <p id="stepOutput">A structured support case with intent, urgency, sentiment, and customer metadata.</p>
+            </div>
+
+            <div class="detail-group">
+              <span>Why this passes forward</span>
+              <p id="stepHandoff">The retrieval agent needs a clean, labeled case before it can fetch the right customer context.</p>
+            </div>
+
+            <div class="detail-group">
+              <span>Tools</span>
+              <div id="stepTools" class="tag-row"></div>
+            </div>
+
+            <div class="detail-group">
+              <span>Checks and guardrails</span>
+              <div id="stepChecks" class="tag-row"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="playground" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 3</p>
+            <h2>Teach with the AI playground</h2>
+          </div>
+          <p class="section-note">
+            Use the entered OpenRouter key to generate live teaching answers, audience Q&A, and demo scripts for the active workflow.
+          </p>
+        </div>
+
+        <div class="playground-grid">
+          <article class="card playground-stage">
+            <div class="comparison-head">
+              <div>
+                <p class="section-label">AI teaching setup</p>
+                <h3 id="playgroundSessionTitle">Live teaching copilot</h3>
+                <p id="playgroundSessionLead" class="card-lead">
+                  Select the audience, scope, and response mode, then let OpenRouter turn the workflow into a live teaching demo.
+                </p>
+              </div>
+              <div id="playgroundStepPicker" class="playground-step-picker" aria-label="Workflow steps"></div>
+            </div>
+
+            <form id="playgroundForm" class="playground-form">
+              <div class="field-row">
+                <label class="field">
+                  <span>Audience</span>
+                  <select id="playgroundAudience">
+                    <option value="student">Student</option>
+                    <option value="beginner">Beginner learner</option>
+                    <option value="mixed-team">Mixed team</option>
+                    <option value="technical">Technical</option>
+                    <option value="executive">Executive</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>AI mode</span>
+                  <select id="playgroundMode">
+                    <option value="teach">Explain clearly</option>
+                    <option value="quiz">Quiz me</option>
+                    <option value="story">Story mode</option>
+                    <option value="coach">Coach me</option>
+                    <option value="challenge">Challenge me</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-row field-row-3">
+                <label class="field">
+                  <span>Scope</span>
+                  <select id="playgroundScope">
+                    <option value="step">Active step</option>
+                    <option value="workflow">Full workflow</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Depth</span>
+                  <select id="playgroundDepth">
+                    <option value="balanced">Balanced</option>
+                    <option value="fast">Fast</option>
+                    <option value="deep">Deep</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Learning style</span>
+                  <select id="playgroundStyle">
+                    <option value="interactive">Interactive</option>
+                    <option value="visual">Visual</option>
+                    <option value="story">Storytelling</option>
+                    <option value="analogy">Analogy-first</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field field-wide">
+                <span>Live teaching prompt</span>
+                <textarea
+                  id="playgroundPrompt"
+                  rows="5"
+                  placeholder="Ask the AI to explain the workflow simply, turn it into a story, quiz you, or create an interactive learning path."
+                ></textarea>
+              </label>
+
+              <div id="playgroundQuickActions" class="playground-mission-grid" aria-label="AI playground quick actions"></div>
+
+              <div class="form-actions">
+                <button id="playgroundGenerateButton" class="primary-button" type="submit">Generate learning guide</button>
+                <button id="playgroundResetButton" class="ghost-button" type="button">Reset playground</button>
+              </div>
+
+              <p id="playgroundStatus" class="status-line" aria-live="polite">
+                The AI playground uses the OpenRouter key entered above. Pick a mission or write your own learning prompt to explore the workflow.
+              </p>
+            </form>
+          </article>
+
+          <article class="card playground-agent-card">
+            <div class="comparison-head">
+              <div>
+                <p class="section-label">Live AI output</p>
+                <h3 id="playgroundResponseTitle">No live AI response yet</h3>
+                <p id="playgroundResponseLead" class="card-lead">
+                  Generate a response to get a presenter-ready explanation, talk track, audience Q&amp;A, and board cues.
+                </p>
+              </div>
+              <div id="playgroundResponseMeta" class="meta-row" aria-live="polite"></div>
+            </div>
+
+            <div class="playground-response-grid">
+              <article class="playground-detail-panel">
+                <span class="playground-label">Teaching answer</span>
+                <p id="playgroundNarration" class="playground-detail-copy">
+                  The live AI teaching answer will appear here.
+                </p>
+              </article>
+
+              <article class="playground-topic-section">
+                <span class="playground-label">Big idea</span>
+                <p id="playgroundBigIdea" class="playground-detail-copy">
+                  Generate a response to get the simplest core idea behind this workflow.
+                </p>
+              </article>
+
+              <article class="playground-topic-section">
+                <span class="playground-label">Aha moment</span>
+                <p id="playgroundAhaMoment" class="playground-detail-copy">
+                  The AI will turn the workflow into a memorable explanation students can latch onto.
+                </p>
+              </article>
+
+              <article class="playground-topic-section">
+                <span class="playground-label">Key teaching points</span>
+                <div id="playgroundTeachingPoints" class="playground-list"></div>
+              </article>
+
+              <article class="playground-topic-section">
+                <span class="playground-label">Walkthrough script</span>
+                <div id="playgroundDemoScript" class="playground-list"></div>
+              </article>
+
+              <article class="playground-topic-section">
+                <span class="playground-label">Mini quiz</span>
+                <div id="playgroundMiniQuiz" class="playground-quiz-list"></div>
+              </article>
+
+              <article class="playground-topic-section">
+                <span class="playground-label">Audience questions</span>
+                <div id="playgroundAudienceQuestions" class="playground-question-list"></div>
+              </article>
+
+              <article class="playground-topic-section">
+                <span class="playground-label">Explore next</span>
+                <div id="playgroundExplorePaths" class="playground-path-grid"></div>
+              </article>
+
+              <article class="playground-topic-section">
+                <span class="playground-label">Board cues</span>
+                <div id="playgroundBoardCues" class="tag-row"></div>
+              </article>
+
+              <article class="playground-detail-panel">
+                <span class="playground-label">Next prompt to ask</span>
+                <p id="playgroundFollowUp" class="playground-detail-copy">
+                  Generate a live AI response to get the next follow-up prompt.
+                </p>
+              </article>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="md-comparison" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 4</p>
+            <h2>Compare behavior with and without the instruction file</h2>
+          </div>
+          <p class="section-note">
+            This final view explains the harness, the agentic AI framework, and how a real markdown instruction file changes runtime quality.
+          </p>
+        </div>
+
+        <form id="comparisonForm" class="card comparison-input-card">
+          <div class="comparison-form-head">
+            <div>
+              <p class="section-label">Prompt test</p>
+              <h3>Generate both comparison runs from one prompt</h3>
+            </div>
+            <p class="card-lead">
+              Enter one prompt here. The page will generate two results for the same task: one without a markdown instruction file and one with an AGENTS.md-style file.
+            </p>
+          </div>
+
+          <label class="field field-wide">
+            <span>Comparison prompt</span>
+            <textarea
+              id="comparisonPrompt"
+              rows="4"
+              placeholder="Example: Build an AI assistant that receives support requests, checks policy, drafts the answer, and escalates risky cases."
+            >The automatic system for mail reply that reads inbound support emails, checks customer history, drafts a reply, applies policy guardrails, and sends the final answer.</textarea>
+          </label>
+
+          <div class="form-actions">
+            <button id="comparisonGenerateButton" class="primary-button" type="submit">Generate both views</button>
+            <button id="comparisonSyncButton" class="ghost-button" type="button">Use main prompt</button>
+          </div>
+
+          <p id="comparisonStatus" class="status-line" aria-live="polite">
+            Ready. Enter a prompt here to generate both the "without .md" and "with .md" results.
+          </p>
+        </form>
+
+        <div class="comparison-grid">
+          <article class="card concept-card">
+            <p class="section-label">Dynamic control layer</p>
+            <div id="conceptList" class="concept-list"></div>
+          </article>
+
+          <article class="card comparison-card">
+            <div class="comparison-head">
+              <div>
+                <p class="section-label">Runtime comparison</p>
+                <h3 id="comparisonTitle">Without the .md file</h3>
+                <p id="comparisonSummary" class="card-lead"></p>
+              </div>
+
+              <div class="tab-row" role="tablist" aria-label="Instruction file comparison">
+                <button
+                  id="withoutMdTab"
+                  class="tab-button is-active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="comparisonPanel"
+                >
+                  Without .md
+                </button>
+                <button
+                  id="withMdTab"
+                  class="tab-button"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="comparisonPanel"
+                >
+                  With .md
+                </button>
+              </div>
+            </div>
+
+            <div id="comparisonMeta" class="comparison-metrics"></div>
+
+            <div id="comparisonPanel" class="comparison-panel">
+              <div class="comparison-columns">
+                <article class="comparison-column">
+                  <span>Harness</span>
+                  <p id="comparisonHarness"></p>
+                </article>
+                <article class="comparison-column">
+                  <span>Agentic AI framework</span>
+                  <p id="comparisonFramework"></p>
+                </article>
+                <article class="comparison-column">
+                  <span>Business result</span>
+                  <p id="comparisonOutcome"></p>
+                </article>
+              </div>
+
+              <div class="comparison-surface">
+                <article class="instruction-card">
+                  <span>Instruction surface</span>
+                  <pre id="comparisonInstruction" class="instruction-preview"></pre>
+                </article>
+
+                <article class="result-card">
+                  <span>Generated result</span>
+                  <div id="comparisonSignals" class="tag-row"></div>
+                  <p id="comparisonResult" class="result-preview"></p>
+                </article>
+              </div>
+
+              <article class="delta-card">
+                  <span>Execution difference across all agents</span>
+                  <div id="comparisonSteps" class="contrast-list"></div>
+              </article>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="workflowFullscreen" class="workflow-fullscreen" hidden aria-hidden="true">
+    <div class="workflow-fullscreen-backdrop" data-close-workflow-fullscreen></div>
+    <div class="workflow-fullscreen-dialog" role="dialog" aria-modal="true" aria-labelledby="workflowFullscreenTitle">
+      <div class="workflow-fullscreen-header">
+        <div>
+          <p class="section-label">Full Screen Workflow</p>
+          <h3 id="workflowFullscreenTitle">Agentic workflow canvas</h3>
+        </div>
+        <div class="workflow-fullscreen-actions">
+          <p class="keyboard-hint">Drag on the canvas to pan. Click any node to inspect it. Press <kbd>Esc</kbd> to close.</p>
+          <button id="fullscreenCloseButton" class="ghost-button" type="button" data-close-workflow-fullscreen>Close</button>
+        </div>
+      </div>
+
+      <div class="workflow-fullscreen-grid">
+        <div id="workflowFullscreenCanvas" class="workflow-canvas workflow-canvas-fullscreen" aria-live="polite"></div>
+
+        <aside class="card fullscreen-inspector">
+          <div class="inspector-header">
+            <p class="section-label">Selected node</p>
+            <strong id="fullscreenStepCounter">Step 1 / 5</strong>
+          </div>
+
+          <h3 id="fullscreenStepTitle">Email intake</h3>
+          <p id="fullscreenStepAgent" class="agent-name">Agent: Intake Agent</p>
+          <p id="fullscreenStepNodeMeta" class="agent-meta">Node: Email Trigger · Watch inbound email</p>
+          <div id="fullscreenStepStatus" class="step-pill">Trigger Node</div>
+
+          <div class="detail-group">
+            <span>What this node does</span>
+            <p id="fullscreenStepPurpose">Reads the new email and converts it into a structured request the system can reason about.</p>
+          </div>
+
+          <div class="detail-group">
+            <span>Input</span>
+            <p id="fullscreenStepInput">Raw email body, subject line, sender data, and thread history.</p>
+          </div>
+
+          <div class="detail-group">
+            <span>Action</span>
+            <p id="fullscreenStepAction">Normalize the message, identify the request, and package the context for the next agent.</p>
+          </div>
+
+          <div class="detail-group">
+            <span>Output</span>
+            <p id="fullscreenStepOutput">A structured support case with intent, urgency, sentiment, and customer metadata.</p>
+          </div>
+
+          <div class="detail-group">
+            <span>Why this passes forward</span>
+            <p id="fullscreenStepHandoff">The retrieval agent needs a clean, labeled case before it can fetch the right customer context.</p>
+          </div>
+
+          <div class="detail-group">
+            <span>Tools</span>
+            <div id="fullscreenStepTools" class="tag-row"></div>
+          </div>
+
+          <div class="detail-group">
+            <span>Checks and guardrails</span>
+            <div id="fullscreenStepChecks" class="tag-row"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
